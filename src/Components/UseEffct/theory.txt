@@ -1,0 +1,11 @@
+useEffect() hook is a function that allows 
+you to perform side effects in your functional components
+
+
+Syntax:
+useEffect(() => {
+  
+}, [dependencies]);
+
+// [] <-- empty dependecy only render once
+// [count] <-- if some values in there then render for that

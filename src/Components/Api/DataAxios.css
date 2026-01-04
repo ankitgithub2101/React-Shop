@@ -1,0 +1,117 @@
+/* Products.css */
+
+.product-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  h2 {
+    margin-bottom: 30px;
+    font-size: 2rem;
+  }
+  
+  /* product list */
+  .product-list {
+    display: grid;
+    grid-template-columns: repeat(5,1fr);
+    gap: 20px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  
+  /* product card */
+  .product-card {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s ease;
+    display: flex;
+    justify-content: space-between; 
+    flex-wrap: wrap;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-10px);
+  }
+  
+  /* product image */
+  .product-image {
+    border-radius: 8px;
+    margin-bottom: 15px;
+  }
+  
+  /*product title */
+  .product-title {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  
+  /* product price */
+  .product-price {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #e74c3c;
+  }
+
+  .product-btn {
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 15px;
+    width: 100%;
+  }
+  
+  /* button hover effect */
+  .product-btn:hover {
+    background-color: #2980b9;
+    transform: translateY(-5px);
+  }
+  
+  /* button focus effect */
+  .product-btn:focus {
+    outline: none;
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.7);
+  }
+
+  /* product details */
+  .product-details{
+    width: 30%;
+    margin: 2rem auto;
+  }
+  .read-more-btn{
+    background-color: #3498db;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    margin-top: 15px;
+    width: 100%;
+  }
+  
+  @media screen and (max-width:767px){
+    .product-list{
+      grid-template-columns: repeat(1,1fr);
+    }
+
+    .product-details{
+      width: 80%;
+    }
+  }

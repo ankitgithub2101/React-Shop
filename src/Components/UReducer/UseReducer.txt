@@ -1,0 +1,11 @@
+What is useReducer?
+useReducer is a React hook that lets you manage 
+state transitions in a more structured way. 
+Its inspired by the Redux pattern and is ideal when:
+You have multiple related state values
+
+You want to handle complex state updates 
+(like nested updates, or logic based on previous state)
+
+syntax:
+const [state, dispatch] = useReducer(reducer, initialState);

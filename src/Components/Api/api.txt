@@ -1,0 +1,60 @@
+APIs (Application Programming Interfaces) are sets of rules and protocols that enable different software 
+applications to communicate and exchange data, acting as a bridge between client and server applications
+
+two types:
+1)REST APIs (Representational State Transfer)
+REST is an architectural style for designing networked applications.
+It operates over HTTP and typically uses JSON or XML to transfer data.
+
+REST APIs can be considered function-based in the sense that each API endpoint 
+corresponds to a specific action or function (like retrieving, creating, updating, or deleting data).
+
+Common HTTP Methods:
+
+GET /users fetchAllUsers(), which retrieves a list of users.
+
+POST /users createUser(), which adds a new user to the database.
+
+PUT /users/{id} could trigger updateUser(id, userData) to update an existing user's details.
+
+DELETE /users/{id} might trigger deleteUser(id) to remove a user from the system.
+
+2)SOAP APIs (Simple Object Access Protocol)
+ SOAP is a protocol that defines a set of rules for structuring messages and 
+ relies heavily on XML for data transmission.
+-----------------------------------------------------------
+
+The async function ensures the function returns a Promise, 
+even if the code inside is synchronous.
+The await inside the async function pauses execution until 
+the Promise is resolved or rejected.
+
+If you don't use async/await, 
+you'd need to deal with Promises directly, 
+which can lead to "callback hell" or nested .then() statements: like below one
+
+ fetch(url).then((response)=>{
+            if(!response.ok){
+                throw new Error("failed to fetch data");  
+            }
+
+            return response.json()
+        }).then((data)=>{
+        //    setData(data);
+        }).catch((error)=>{
+            setError(error)
+        })
+
+To execute code with api using axios
+in terminal type npm i axios
+
+Axios is a popular JavaScript library used to 
+make HTTP requests from a web browser or Node.js environment.
+
+Axios helps you send GET, POST, PUT, DELETE, and 
+other HTTP requests to interact with APIs or servers. 
+For example, fetching data from a REST API or submitting a form.
+
+to code with axios
+in terminal type
+npm i axios

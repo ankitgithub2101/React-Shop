@@ -1,0 +1,15 @@
+Hooks in reactjs?
+React Hooks are functions that let developers "hook into" 
+React state and lifecycle features from within functional components. 
+They were introduced in React 16.8 and provide a way 
+to manage state and side effects in functional components
+
+
+built-in hooks are:
+useState
+useEffect
+useParams etc
+
+useState is a React Hook that lets you add a state variable to your component.
+syntax:
+const [state, setState] = useState(initialState)
