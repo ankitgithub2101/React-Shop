@@ -1,17 +1,21 @@
-import axios from 'axios';
-import React, { useContext, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import './Products.css';
-import { ColorContext } from '../ColorPalate/ColorContext';
+import axios from "axios";
+import React, { useContext, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import "./Products.css";
+import { ColorContext } from "../ColorPalate/ColorContext";
+
+// API function
+const fetchProducts = async () => {
+  const response = await axios.get("https://fakestoreapi.com/products");
+
+  return response.data;
+};
 
 function Products() {
   const navigate = useNavigate();
-  const [data, setData] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
 
   const { color } = useContext(ColorContext);
-
 
   useEffect(() => {
     document.title = "Products";
@@ -21,25 +25,20 @@ function Products() {
     navigate(`/product-details/${productId}`);
   };
 
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        const response = await axios.get('https://fakestoreapi.com/products');
-        setData(response.data);
-        setLoading(false);
-      } catch (error) {
-        setError(error.message);
-        setLoading(false);
-      }
-    };
+  // TanStack Query
+  const { data, isPending, isError, error } = useQuery({
+    queryKey: ["products"],
+    queryFn: fetchProducts,
+    staleTime: 5000, // 5 seconds
+  });
 
-    fetchData();
-  }, []);
-
-  // loading spinner
-  if (loading) {
+  // Loading
+  if (isPending) {
     return (
-      <div className="d-flex justify-content-center align-items-center" style={{ height: '80vh' }}>
+      <div
+        className="d-flex justify-content-center align-items-center"
+        style={{ height: "80vh" }}
+      >
         <div className="spinner-border text-primary" role="status">
           <span className="visually-hidden">Loading...</span>
         </div>
@@ -47,12 +46,18 @@ function Products() {
     );
   }
 
-  if (error) return <div className="text-danger text-center py-5">Error: {error}</div>;
+  // Error
+  if (isError) {
+    return (
+      <div className="text-danger text-center py-5">Error: {error.message}</div>
+    );
+  }
 
   return (
-    <div className="product-container" style={{background:color}}>
+    <div className="product-container" style={{ background: color }}>
       <div className="container">
         <h2>Products</h2>
+
         <div className="product-list">
           {data.map((item) => (
             <div className="product-card" key={item.id}>
@@ -61,12 +66,18 @@ function Products() {
                   src={item.image}
                   alt={item.title}
                   className="product-image"
-                  style={{ height: '200px', objectFit: 'contain' }}
+                  style={{
+                    height: "200px",
+                    objectFit: "contain",
+                  }}
                 />
               </div>
+
               <div className="product-body">
                 <h5 className="product-title">{item.title}</h5>
+
                 <p className="product-price">${item.price}</p>
+
                 <button
                   onClick={() => ToProductDetails(item.id)}
                   className="product-btn"
